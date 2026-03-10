@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4 fw-bold">My Job Applications</h3>
+
+<div class="row">
+
+{% for job in jobs %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow border-0 h-100">
+
+<div class="card-body">
+
+<div class="d-flex justify-content-between align-items-center">
+
+<h5 class="fw-bold">{{job[1]}}</h5>
+
+{% if job[3] == "Applied" %}
+<span class="badge bg-info">Applied</span>
+
+{% elif job[3] == "Interview" %}
+<span class="badge bg-warning text-dark">Interview</span>
+
+{% elif job[3] == "Rejected" %}
+<span class="badge bg-danger">Rejected</span>
+
+{% elif job[3] == "Offer" %}
+<span class="badge bg-success">Offer</span>
+{% endif %}
+
+</div>
+
+<p class="text-muted mt-2">
+{{job[2]}}
+</p>
+
+<hr>
+
+<div class="d-flex justify-content-between">
+
+<a href="/edit/{{job[0]}}" 
+class="btn btn-sm btn-outline-dark">
+Edit
+</a>
+
+<a href="/delete/{{job[0]}}" 
+class="btn btn-sm btn-outline-danger">
+Delete
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
